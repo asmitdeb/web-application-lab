@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section>
+        <h3>1. Student List Manager</h3>
+        <input type="text" id="studentName" placeholder="Enter Name">
+        <button onclick="addStudent()">Add Student</button>
+        <p>Total Students: <span id="studentCount">0</span></p>
+        <ul id="studentList"></ul>
+    </section>
+    <script>
+        function addStudent() {
+            const name = document.getElementById('studentName').value;
+            if(!name) return;
+
+            const list = document.getElementById('studentList');
+            const li = document.createElement('li');
+            li.textContent = name + " ";
+            
+            const btn = document.createElement('button');
+            btn.textContent = "Remove";
+            btn.onclick = function() {
+                list.removeChild(li);
+                updateCount();
+            };
+
+            li.appendChild(btn);
+            list.appendChild(li);
+            document.getElementById('studentName').value = '';
+            updateCount();
+        }
+
+        function updateCount() {
+            document.getElementById('studentCount').textContent = 
+                document.getElementById('studentList').children.length;
+        }
+    </script>
+</body>
+</html>

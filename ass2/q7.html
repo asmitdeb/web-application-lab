@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="task-container">
+        <h3>7. Show/Hide Paragraph</h3>
+        <button onclick="toggleParagraph()">Toggle Text</button>
+        <p id="toggleText">This is the paragraph that can be hidden and shown!</p>
+    </div>
+    <script>
+        function toggleParagraph() {
+            const p = document.getElementById('toggleText');
+            if (p.style.display === "none") {
+                p.style.display = "block";
+            } else {
+                p.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>

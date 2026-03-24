@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Number to Words Converter</title>
+    <style>
+        body { 
+        	font-family: sans-serif; 
+        	display: flex; 
+        	justify-content: center; 
+        	padding: 50px; 
+        }
+
+        .container { 
+        	border: 1px solid #ccc; 
+        	padding: 20px; 
+        	border-radius: 8px; 
+        	box-shadow: 2px 2px 10px #eee; 
+        }
+
+        input { 
+        	padding: 8px; 
+        	width: 250px; 
+        }
+
+        #result { 
+        	margin-top: 20px; 
+        	font-weight: bold; 
+        	color: #2c3e50; 
+        }
+
+        .error { 
+        	color: #e74c3c; 
+        	font-size: 0.9em; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Number to Words</h2>
+    <input type="text" id="numInput" placeholder="Enter a number (0-999)" oninput="convert()">
+    <div id="errorBox" class="error"></div>
+    <div id="result"></div>
+</div>
+
+<script>
+    function convert() {
+        const input = document.getElementById('numInput').value;
+        const resultDiv = document.getElementById('result');
+        const errorDiv = document.getElementById('errorBox');
+
+        resultDiv.innerText = "";
+        errorDiv.innerText = "";
+
+        if (input === "") return;
+
+        if (!/^\d+$/.test(input)) {
+            errorDiv.innerText = "Error: Only numbers are allowed.";
+            return;
+        }
+        if (input.length > 3) {
+            errorDiv.innerText = "Error: Maximum 3 digits allowed (0-999).";
+            return;
+        }
+
+        const num = parseInt(input);
+        resultDiv.innerText = numberToWords(num);
+    }
+
+    function numberToWords(n) {
+        if (n === 0) return "Zero";
+
+        const units = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+        const teens = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+        const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+
+        let words = "";
+
+        if (Math.floor(n / 100) > 0) {
+            words += units[Math.floor(n / 100)] + " Hundred ";
+            n %= 100;
+        }
+
+        if (n > 0) {
+            if (n < 10) {
+                words += units[n];
+            } else if (n < 20) {
+                words += teens[n - 10];
+            } else {
+                words += tens[Math.floor(n / 10)];
+                if (n % 10 > 0) {
+                    words += "-" + units[n % 10];
+                }
+            }
+        }
+
+        return words.trim();
+    }
+</script>
+
+</body>
+</html>

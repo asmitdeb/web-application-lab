@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section>
+        <h3>12. Character Limit</h3>
+        <textarea id="charInput" rows="4" cols="30"></textarea>
+        <p>Remaining: <span id="charCount">200</span></p>
+    </section>
+    <script>
+        const charInput = document.getElementById('charInput');
+        const charCount = document.getElementById('charCount');
+        const maxChars = 200;
+
+        charInput.addEventListener('input', function() {
+            const currentLength = this.value.length;
+            const remaining = maxChars - currentLength;
+            
+            charCount.textContent = remaining;
+
+            if (currentLength >= maxChars) {
+                // Prevent further typing visually (slicing)
+                this.value = this.value.substring(0, maxChars); 
+                charCount.textContent = 0;
+            }
+        });
+    </script>
+</body>
+</html>

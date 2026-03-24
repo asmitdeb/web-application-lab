@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="task-container">
+        <h3>5. Date and Time</h3>
+        <button onclick="showDateTime()">Show Date & Time</button>
+        <div id="resDateTime" class="result"></div>
+    </div>
+    <script>
+        function showDateTime() {
+            const now = new Date();
+            const date = now.toLocaleDateString();
+            const time = now.toLocaleTimeString();
+            const day = now.toLocaleDateString('en-US', { weekday: 'long' });
+            document.getElementById('resDateTime').innerText = `Day: ${day} | Date: ${date} | Time: ${time}`;
+        }
+    </script>
+</body>
+</html>

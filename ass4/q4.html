@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section>
+        <h3>4. Live Search Filter</h3>
+        <input type="text" id="searchInput" placeholder="Search..." onkeyup="filterItems()">
+        <ul id="itemsList">
+            <li>Apple</li><li>Banana</li><li>Cherry</li><li>Date</li><li>Elderberry</li>
+            <li>Fig</li><li>Grape</li><li>Honeydew</li><li>Kiwi</li><li>Lemon</li>
+        </ul>
+    </section>
+    <script>
+        function filterItems() {
+            const filter = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.getElementById('itemsList').getElementsByTagName('li');
+
+            for (let i = 0; i < items.length; i++) {
+                let text = items[i].textContent || items[i].innerText;
+                if (text.toLowerCase().indexOf(filter) > -1) {
+                    items[i].style.display = "";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section>
+        <h3>6. Registration Form</h3>
+        <form onsubmit="return validateForm(event)">
+            <input type="text" id="regName" placeholder="Full Name"><br>
+            <span id="errName" class="error"></span>
+            
+            <input type="text" id="regEmail" placeholder="Email"><br>
+            <span id="errEmail" class="error"></span>
+
+            <input type="password" id="regPass" placeholder="Password (Upper + Num)"><br>
+            <span id="errPass" class="error"></span>
+
+            <input type="password" id="regConfirm" placeholder="Confirm Password"><br>
+            <span id="errConfirm" class="error"></span>
+
+            <button type="submit">Register</button>
+        </form>
+    </section>
+    <script>
+        function validateForm(e) {
+            e.preventDefault();
+            let isValid = true;
+            
+            // Clear errors
+            document.querySelectorAll('.error').forEach(el => el.textContent = "");
+
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const pass = document.getElementById('regPass').value;
+            const confirm = document.getElementById('regConfirm').value;
+
+            // Name Check
+            if (name === "") {
+                document.getElementById('errName').textContent = "Name is required";
+                isValid = false;
+            }
+
+            // Email Regex
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                document.getElementById('errEmail').textContent = "Invalid email";
+                isValid = false;
+            }
+
+            // Password Strong Check (Uppercase + Number)
+            const passPattern = /^(?=.*[A-Z])(?=.*\d).+$/;
+            if (!passPattern.test(pass)) {
+                document.getElementById('errPass').textContent = "Must contain Uppercase & Number";
+                isValid = false;
+            }
+
+            // Confirm Match
+            if (pass !== confirm) {
+                document.getElementById('errConfirm').textContent = "Passwords do not match";
+                isValid = false;
+            }
+
+            if(isValid) alert("Form Submitted Successfully!");
+        }
+    </script>
+</body>
+</html>

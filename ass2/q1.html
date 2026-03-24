@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="task-container">
+        <h3>1. Even or Odd Checker</h3>
+        <input type="number" id="numEvenOdd" placeholder="Enter a number">
+        <button onclick="checkEvenOdd()">Check</button>
+        <div id="resEvenOdd" class="result"></div>
+    </div>
+    <script>
+        function checkEvenOdd() {
+            const num = document.getElementById('numEvenOdd').value;
+            const res = document.getElementById('resEvenOdd');
+            if (num === "") return res.innerText = "Please enter a number.";
+            res.innerText = (num % 2 === 0) ? `${num} is Even` : `${num} is Odd`;
+        }
+    </script>
+</body>
+</html>

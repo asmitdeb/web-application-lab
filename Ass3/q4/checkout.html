@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #eee; }
+        .form-container { background: white; max-width: 600px; margin: auto; padding: 30px; border-radius: 10px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        .flex { display: flex; gap: 10px; }
+        .pay-btn { background: #2ecc71; color: white; border: none; width: 100%; padding: 15px; font-size: 1.1em; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Shipping Address</h2>
+        <input type="text" placeholder="Full Name">
+        <input type="text" placeholder="Address (Line 1)">
+        <div class="flex">
+            <input type="text" placeholder="City">
+            <input type="text" placeholder="Zip Code">
+        </div>
+        
+        <h2>Payment Details</h2>
+        <input type="text" placeholder="Card Number (xxxx xxxx xxxx xxxx)">
+        <div class="flex">
+            <input type="text" placeholder="Expiry MM/YY">
+            <input type="password" placeholder="CVV">
+        </div>
+        <button class="pay-btn" onclick="alert('Order Placed Successfully!')">Pay Now</button>
+    </div>
+</body>
+</html>

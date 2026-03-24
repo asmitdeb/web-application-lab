@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroWatch v2 | Future on your Wrist</title>
+    <style>
+        /* CSS3 Variables & Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        /* 1. Gradient Background & Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); /* Gradient */
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); /* Shadow effect */
+        }
+
+        /* 2. Navigation Menu */
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover { color: #ffd700; }
+
+        /* 3. Content Section (Hero) */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 10px;
+            text-align: center;
+            background: #f4f7f6;
+        }
+
+        .product-info { max-width: 600px; padding: 20px; }
+        .product-info h2 { font-size: 3rem; margin-bottom: 20px; color: #333; }
+
+        /* Rounded Corners & Transitions */
+        .buy-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px; /* Rounded corners */
+            cursor: pointer;
+            transition: all 0.4s ease; /* Transition effect */
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        /* Transform Effect on Hover */
+        .buy-btn:hover {
+            transform: scale(1.1) translateY(-5px); /* Transform effect */
+            background: #ff6b81;
+        }
+
+        /* Grid for Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 50px 5%;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-10px); }
+
+        /* 4. Footer */
+        footer {
+            background: #2f3542;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        /* Responsive Query */
+        @media (max-width: 768px) {
+            header { flex-direction: column; }
+            nav ul { margin-top: 15px; }
+            .product-info h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><h1>AeroWatch</h1></div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Specs</a></li>
+                <li><a href="#">Support</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="product-info">
+                <h2>The Smartest Way To Live.</h2>
+                <p>Track your health, manage your day, and stay connected with the AeroWatch v2. Elegant design meets powerful performance.</p>
+                <br>
+                <button class="buy-btn" onclick="orderNow()">Order Now</button>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="card">
+                <h3>Health Tracking</h3>
+                <p>24/7 Heart rate and SpO2 monitoring.</p>
+            </div>
+            <div class="card">
+                <h3>7-Day Battery</h3>
+                <p>Charge once, go further for a whole week.</p>
+            </div>
+            <div class="card">
+                <h3>Water Resistant</h3>
+                <p>Up to 50 meters. Perfect for swimming.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AeroWatch Technologies. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Simple Interaction
+        function orderNow() {
+            alert("Redirecting to the secure payment gateway...");
+        }
+    </script>
+
+</body>
+</html>

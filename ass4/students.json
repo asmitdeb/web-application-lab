@@ -1,0 +1,32 @@
+[
+  {
+    "id": 101,
+    "name": "Alice Johnson",
+    "grade": "A",
+    "email": "alice@example.com"
+  },
+  {
+    "id": 102,
+    "name": "Bob Smith",
+    "grade": "B+",
+    "email": "bob@example.com"
+  },
+  {
+    "id": 103,
+    "name": "Charlie Brown",
+    "grade": "C",
+    "email": "charlie@example.com"
+  },
+  {
+    "id": 104,
+    "name": "Diana Prince",
+    "grade": "A+",
+    "email": "diana@example.com"
+  },
+  {
+    "id": 105,
+    "name": "Ethan Hunt",
+    "grade": "B",
+    "email": "ethan@example.com"
+  }
+]

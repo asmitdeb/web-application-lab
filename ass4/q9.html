@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section>
+        <h3>9. Quiz App</h3>
+        <div id="quizContainer">
+            <p id="qText"></p>
+            <div id="qOptions"></div>
+        </div>
+        <p id="qScore" class="hidden"></p>
+    </section>
+    <script>
+        const questions = [
+            { q: "2 + 2?", opts: ["3", "4", "5"], ans: "4" },
+            { q: "Capital of France?", opts: ["London", "Berlin", "Paris"], ans: "Paris" }
+        ];
+        let qIndex = 0;
+        let score = 0;
+
+        function loadQuiz() {
+            if (qIndex >= questions.length) {
+                document.getElementById('quizContainer').classList.add('hidden');
+                const scoreDisplay = document.getElementById('qScore');
+                scoreDisplay.classList.remove('hidden');
+                scoreDisplay.textContent = `Score: ${score} / ${questions.length}`;
+                return;
+            }
+            const q = questions[qIndex];
+            document.getElementById('qText').textContent = q.q;
+            const optsDiv = document.getElementById('qOptions');
+            optsDiv.innerHTML = "";
+            
+            q.opts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    if (opt === q.ans) score++;
+                    qIndex++;
+                    loadQuiz();
+                };
+                optsDiv.appendChild(btn);
+            });
+        }
+        loadQuiz();
+    </script>
+</body>
+</html>

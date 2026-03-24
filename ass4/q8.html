@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section>
+        <h3>8. Image Slider</h3>
+        <img id="sliderImg" src="" alt="Slider">
+        <button onclick="changeSlide(-1)">Previous</button>
+        <button onclick="changeSlide(1)">Next</button>
+    </section>
+    <script>
+        const images = [
+            "https://img.freepik.com/premium-photo/autumn-background-beautiful-beauty-brown-clear-color-colorful-mountains-fresh-garden_1085145-237.jpg?semt=ais_hybrid&w=740&q=80",
+            "https://m.media-amazon.com/images/I/719-U0J0F-L._AC_UF1000,1000_QL80_.jpg",
+            "https://img.freepik.com/free-photo/beautiful-scenery-emerald-lake-yoho-national-park-british-columbia-canada_181624-6877.jpg"
+        ];
+        let imgIndex = 0;
+        const imgEl = document.getElementById('sliderImg');
+        imgEl.src = images[0];
+
+        function changeSlide(step) {
+            imgIndex += step;
+            if (imgIndex >= images.length) imgIndex = 0;
+            if (imgIndex < 0) imgIndex = images.length - 1;
+            imgEl.src = images[imgIndex];
+        }
+    </script>
+</body>
+</html>

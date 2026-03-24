@@ -1,0 +1,12 @@
+body { font-family: sans-serif; padding: 20px; line-height: 1.6; transition: 0.3s; }
+section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+h3 { margin-top: 0; border-bottom: 2px solid #ddd; padding-bottom: 5px; }
+button { cursor: pointer; padding: 5px 10px; margin: 2px; }
+input, textarea { padding: 5px; margin: 2px; }
+.error { color: red; font-size: 0.9em; display: block; }
+.dark-mode { background-color: #333; color: #fff; }
+.dark-mode section { border-color: #666; }
+table { width: 100%; border-collapse: collapse; }
+td, th { border: 1px solid #ddd; padding: 8px; }
+img { max-width: 200px; height: auto; display: block; margin: 10px 0; }
+.hidden { display: none; }

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section>
+        <h3>5. Countdown Timer</h3>
+        <input type="number" id="timeInput" placeholder="Seconds">
+        <button onclick="startTimer()">Start</button>
+        <h2 id="timerDisplay">0</h2>
+    </section>
+    <script>
+        let timerInterval;
+        function startTimer() {
+            clearInterval(timerInterval);
+            let time = parseInt(document.getElementById('timeInput').value);
+            const display = document.getElementById('timerDisplay');
+
+            if(isNaN(time)) return;
+
+            display.textContent = time;
+            timerInterval = setInterval(() => {
+                time--;
+                display.textContent = time;
+                if (time <= 0) {
+                    clearInterval(timerInterval);
+                    display.textContent = "Time Over";
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

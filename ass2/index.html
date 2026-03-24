@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Basic JavaScript Programs</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>10 JavaScript DOM Tasks</h1>
+
+    <div class="task-container">
+        <h3>1. Even or Odd Checker</h3>
+        <input type="number" id="numEvenOdd" placeholder="Enter a number">
+        <button onclick="checkEvenOdd()">Check</button>
+        <div id="resEvenOdd" class="result"></div>
+    </div>
+
+    <div class="task-container">
+        <h3>2. Square and Cube</h3>
+        <input type="number" id="numSqCube" placeholder="Enter a number">
+        <button onclick="calcSqCube()">Calculate</button>
+        <div id="resSqCube" class="result"></div>
+    </div>
+
+    <div class="task-container">
+        <h3>3. Click Counter</h3>
+        <button onclick="incrementCounter()">Click Me!</button>
+        <div class="result">Button clicked: <span id="clickCount">0</span> times</div>
+    </div>
+
+    <div class="task-container">
+        <h3>4. Random Background Color</h3>
+        <button onclick="changeBgColor()">Change Page Background</button>
+    </div>
+
+    <div class="task-container">
+        <h3>5. Date and Time</h3>
+        <button onclick="showDateTime()">Show Date & Time</button>
+        <div id="resDateTime" class="result"></div>
+    </div>
+
+    <div class="task-container">
+        <h3>6. Marks Calculator</h3>
+        <input type="number" id="mark1" placeholder="Subject 1 Marks"><br>
+        <input type="number" id="mark2" placeholder="Subject 2 Marks"><br>
+        <input type="number" id="mark3" placeholder="Subject 3 Marks"><br>
+        <button onclick="calculateMarks()">Get Result</button>
+        <div id="resMarks" class="result"></div>
+    </div>
+
+    <div class="task-container">
+        <h3>7. Show/Hide Paragraph</h3>
+        <button onclick="toggleParagraph()">Toggle Text</button>
+        <p id="toggleText">This is the paragraph that can be hidden and shown!</p>
+    </div>
+
+    <div class="task-container">
+        <h3>8. Empty Input Validation</h3>
+        <input type="text" id="valInput" placeholder="Type something...">
+        <button onclick="validateInput()">Submit</button>
+        <div id="valWarning" class="error">Warning: Input field cannot be empty!</div>
+        <div id="valSuccess" class="result"></div>
+    </div>
+
+    <div class="task-container">
+        <h3>9. Largest of Three Numbers</h3>
+        <input type="number" id="num1" placeholder="Number 1"><br>
+        <input type="number" id="num2" placeholder="Number 2"><br>
+        <input type="number" id="num3" placeholder="Number 3"><br>
+        <button onclick="findLargest()">Find Largest</button>
+        <div id="resLargest" class="result"></div>
+    </div>
+
+    <div class="task-container">
+        <h3>10. Toggle Text and Color</h3>
+        <p id="colorText" style="color: blue;">This is the original blue text.</p>
+        <button onclick="toggleTextAndColor()">Change Text & Color</button>
+    </div>
+
+    <script>
+        // --- Task 1: Even or Odd ---
+        function checkEvenOdd() {
+            const num = document.getElementById('numEvenOdd').value;
+            const res = document.getElementById('resEvenOdd');
+            if (num === "") return res.innerText = "Please enter a number.";
+            res.innerText = (num % 2 === 0) ? `${num} is Even` : `${num} is Odd`;
+        }
+
+        // --- Task 2: Square and Cube ---
+        function calcSqCube() {
+            const num = document.getElementById('numSqCube').value;
+            const res = document.getElementById('resSqCube');
+            if (num === "") return res.innerText = "Please enter a number.";
+            res.innerText = `Square: ${num ** 2} | Cube: ${num ** 3}`;
+        }
+
+        // --- Task 3: Click Counter ---
+        let count = 0;
+        function incrementCounter() {
+            count++;
+            document.getElementById('clickCount').innerText = count;
+        }
+
+        // --- Task 4: Random Background Color ---
+        function changeBgColor() {
+            const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+            document.body.style.backgroundColor = randomColor;
+        }
+
+        // --- Task 5: Date and Time ---
+        function showDateTime() {
+            const now = new Date();
+            const date = now.toLocaleDateString();
+            const time = now.toLocaleTimeString();
+            const day = now.toLocaleDateString('en-US', { weekday: 'long' });
+            document.getElementById('resDateTime').innerText = `Day: ${day} | Date: ${date} | Time: ${time}`;
+        }
+
+        // --- Task 6: Marks Calculator ---
+        function calculateMarks() {
+            const m1 = parseFloat(document.getElementById('mark1').value) || 0;
+            const m2 = parseFloat(document.getElementById('mark2').value) || 0;
+            const m3 = parseFloat(document.getElementById('mark3').value) || 0;
+            
+            const total = m1 + m2 + m3;
+            const avg = total / 3;
+            const result = (avg >= 40) ? "Pass" : "Fail"; // Assuming 40% is passing
+            
+            document.getElementById('resMarks').innerText = `Total: ${total} | Average: ${avg.toFixed(2)} | Result: ${result}`;
+        }
+
+        // --- Task 7: Show/Hide Paragraph ---
+        function toggleParagraph() {
+            const p = document.getElementById('toggleText');
+            if (p.style.display === "none") {
+                p.style.display = "block";
+            } else {
+                p.style.display = "none";
+            }
+        }
+
+        // --- Task 8: Empty Input Validation ---
+        function validateInput() {
+            const input = document.getElementById('valInput').value;
+            const warning = document.getElementById('valWarning');
+            const success = document.getElementById('valSuccess');
+            
+            if (input.trim() === "") {
+                warning.style.display = "block";
+                success.innerText = "";
+            } else {
+                warning.style.display = "none";
+                success.innerText = "Input accepted!";
+            }
+        }
+
+        // --- Task 9: Largest of Three Numbers ---
+        function findLargest() {
+            const n1 = parseFloat(document.getElementById('num1').value);
+            const n2 = parseFloat(document.getElementById('num2').value);
+            const n3 = parseFloat(document.getElementById('num3').value);
+            const res = document.getElementById('resLargest');
+
+            if (isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+                res.innerText = "Please fill all three numbers.";
+                return;
+            }
+
+            const largest = Math.max(n1, n2, n3);
+            res.innerText = `The largest number is: ${largest}`;
+        }
+
+        // --- Task 10: Toggle Text and Color ---
+        let isToggled = false;
+        function toggleTextAndColor() {
+            const p = document.getElementById('colorText');
+            if (!isToggled) {
+                p.innerText = "This is the updated red text!";
+                p.style.color = "red";
+                isToggled = true;
+            } else {
+                p.innerText = "This is the original blue text.";
+                p.style.color = "blue";
+                isToggled = false;
+            }
+        }
+    </script>
+</body>
+</html>

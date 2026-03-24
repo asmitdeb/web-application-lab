@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; padding: 40px; }
+        .reg-container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 400px; }
+        h2 { text-align: center; color: #1c1e21; margin-bottom: 20px; }
+        .field-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.9em; }
+        input, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        textarea { resize: vertical; height: 80px; }
+        .submit-btn { width: 100%; background-color: #1877f2; color: white; border: none; padding: 12px; font-size: 1em; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 10px; }
+        .submit-btn:hover { background-color: #166fe5; }
+    </style>
+</head>
+<body>
+
+<div class="reg-container">
+    <h2>Create Account</h2>
+    <form onsubmit="return validateForm()">
+        
+        <div class="field-group">
+            <label>First Name (Min 6 letters)</label>
+            <input type="text" id="firstName" placeholder="Enter first name">
+        </div>
+
+        <div class="field-group">
+            <label>Last Name</label>
+            <input type="text" id="lastName" placeholder="Enter last name">
+        </div>
+
+        <div class="field-group">
+            <label>E-mail ID</label>
+            <input type="text" id="email" placeholder="name@domain.com">
+        </div>
+
+        <div class="field-group">
+            <label>Password (Min 6 characters)</label>
+            <input type="password" id="password" placeholder="Create password">
+        </div>
+
+        <div class="field-group">
+            <label>Mobile Number (10 digits)</label>
+            <input type="text" id="mobile" placeholder="9876543210">
+        </div>
+
+        <div class="field-group">
+            <label>Address</label>
+            <textarea id="address" placeholder="Enter full address"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Register Now</button>
+    </form>
+</div>
+
+<script>
+    function validateForm() {
+        const firstName = document.getElementById('firstName').value;
+        const lastName = document.getElementById('lastName').value;
+        const password = document.getElementById('password').value;
+        const email = document.getElementById('email').value;
+        const mobile = document.getElementById('mobile').value;
+        const address = document.getElementById('address').value;
+
+        // 1. First Name: Alphabets only, min length 6
+        const alphaRegex = /^[A-Za-z]+$/;
+        if (firstName.length < 6 || !alphaRegex.test(firstName)) {
+            alert("First Name must be at least 6 alphabets long.");
+            return false;
+        }
+
+        // 2. Password: Min length 6
+        if (password.length < 6) {
+            alert("Password must be at least 6 characters.");
+            return false;
+        }
+
+        // 3. Email: standard pattern
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            alert("Please enter a valid email (name@domain.com).");
+            return false;
+        }
+
+        // 4. Mobile: exactly 10 digits
+        const mobileRegex = /^\d{10}$/;
+        if (!mobileRegex.test(mobile)) {
+            alert("Mobile Number must be exactly 10 digits.");
+            return false;
+        }
+
+        // 5. Last Name and Address: non-empty
+        if (lastName.trim() === "" || address.trim() === "") {
+            alert("Last Name and Address cannot be empty.");
+            return false;
+        }
+
+        alert("Validation Successful! Form Submitted.");
+        return true;
+    }
+</script>
+
+</body>
+</html>

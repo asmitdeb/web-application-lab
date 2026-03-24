@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section>
+        <h3>2. OTP Generator</h3>
+        <button onclick="generateOTP()">Generate OTP</button>
+        <p>Your OTP: <strong id="otpDisplay">_ _ _ _ _ _</strong></p>
+        <input type="number" id="otpInput" placeholder="Enter OTP">
+        <button onclick="verifyOTP()">Verify</button>
+        <p id="otpMsg"></p>
+    </section>
+    <script>
+        let currentOTP;
+        function generateOTP() {
+            currentOTP = Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('otpDisplay').textContent = currentOTP;
+            document.getElementById('otpMsg').textContent = "";
+        }
+
+        function verifyOTP() {
+            const input = document.getElementById('otpInput').value;
+            const msg = document.getElementById('otpMsg');
+            if (parseInt(input) === currentOTP) {
+                msg.textContent = "Valid OTP";
+                msg.style.color = "green";
+            } else {
+                msg.textContent = "Invalid OTP";
+                msg.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>

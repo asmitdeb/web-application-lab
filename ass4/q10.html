@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section>
+        <h3>10. Fetch JSON Data</h3>
+        <button onclick="loadData()">Load Student Data</button>
+        <input type="text" id="jsonSearch" onkeyup="searchJsonTable()" placeholder="Search Table...">
+        <table id="jsonTable" border="1">
+            <thead><tr><th>ID</th><th>Name</th><th>Grade</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </section>
+    <script>
+        function loadData() {
+            fetch('students.json').then(res => res.json()).then(data => renderTable(data));
+        }
+
+        function renderTable(data) {
+            const tbody = document.querySelector('#jsonTable tbody');
+            tbody.innerHTML = "";
+            data.forEach(student => {
+                const row = `<tr><td>${student.id}</td><td>${student.name}</td><td>${student.grade}</td></tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function searchJsonTable() {
+            const filter = document.getElementById('jsonSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#jsonTable tbody tr');
+            rows.forEach(row => {
+                const txt = row.textContent.toLowerCase();
+                row.style.display = txt.includes(filter) ? "" : "none";
+            });
+        }
+    </script>
+</body>
+</html>

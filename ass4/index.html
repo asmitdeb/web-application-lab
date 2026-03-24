@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 JS Mini Projects</title>
+    <style>
+        /* Minimal CSS */
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; transition: 0.3s; }
+        section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        h3 { margin-top: 0; border-bottom: 2px solid #ddd; padding-bottom: 5px; }
+        button { cursor: pointer; padding: 5px 10px; margin: 2px; }
+        input, textarea { padding: 5px; margin: 2px; }
+        .error { color: red; font-size: 0.9em; display: block; }
+        .dark-mode { background-color: #333; color: #fff; }
+        .dark-mode section { border-color: #666; }
+        table { width: 100%; border-collapse: collapse; }
+        td, th { border: 1px solid #ddd; padding: 8px; }
+        img { max-width: 200px; height: auto; display: block; margin: 10px 0; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <h1>12 JavaScript Tasks</h1>
+
+    <section>
+        <h3>1. Student List Manager</h3>
+        <input type="text" id="studentName" placeholder="Enter Name">
+        <button onclick="addStudent()">Add Student</button>
+        <p>Total Students: <span id="studentCount">0</span></p>
+        <ul id="studentList"></ul>
+    </section>
+
+    <section>
+        <h3>2. OTP Generator</h3>
+        <button onclick="generateOTP()">Generate OTP</button>
+        <p>Your OTP: <strong id="otpDisplay">_ _ _ _ _ _</strong></p>
+        <input type="number" id="otpInput" placeholder="Enter OTP">
+        <button onclick="verifyOTP()">Verify</button>
+        <p id="otpMsg"></p>
+    </section>
+
+    <section>
+        <h3>3. Calculator with History</h3>
+        <input type="number" id="num1" placeholder="Num 1">
+        <input type="number" id="num2" placeholder="Num 2">
+        <br>
+        <button onclick="calc('+')">+</button>
+        <button onclick="calc('-')">-</button>
+        <button onclick="calc('*')">×</button>
+        <button onclick="calc('/')">÷</button>
+        <p>Result: <span id="calcResult">0</span></p>
+        <h4>History (Last 5):</h4>
+        <ul id="calcHistory"></ul>
+    </section>
+
+    <section>
+        <h3>4. Live Search Filter</h3>
+        <input type="text" id="searchInput" placeholder="Search..." onkeyup="filterItems()">
+        <ul id="itemsList">
+            <li>Apple</li><li>Banana</li><li>Cherry</li><li>Date</li><li>Elderberry</li>
+            <li>Fig</li><li>Grape</li><li>Honeydew</li><li>Kiwi</li><li>Lemon</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>5. Countdown Timer</h3>
+        <input type="number" id="timeInput" placeholder="Seconds">
+        <button onclick="startTimer()">Start</button>
+        <h2 id="timerDisplay">0</h2>
+    </section>
+
+    <section>
+        <h3>6. Registration Form</h3>
+        <form onsubmit="return validateForm(event)">
+            <input type="text" id="regName" placeholder="Full Name"><br>
+            <span id="errName" class="error"></span>
+            
+            <input type="text" id="regEmail" placeholder="Email"><br>
+            <span id="errEmail" class="error"></span>
+
+            <input type="password" id="regPass" placeholder="Password (Upper + Num)"><br>
+            <span id="errPass" class="error"></span>
+
+            <input type="password" id="regConfirm" placeholder="Confirm Password"><br>
+            <span id="errConfirm" class="error"></span>
+
+            <button type="submit">Register</button>
+        </form>
+    </section>
+
+    <section>
+        <h3>7. Login Session</h3>
+        <div id="loginView">
+            <input type="text" id="loginUser" placeholder="Username">
+            <button onclick="login()">Login</button>
+        </div>
+        <div id="welcomeView" class="hidden">
+            <h4 id="welcomeMsg"></h4>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </section>
+
+    <section>
+        <h3>8. Image Slider</h3>
+        <img id="sliderImg" src="" alt="Slider">
+        <button onclick="changeSlide(-1)">Previous</button>
+        <button onclick="changeSlide(1)">Next</button>
+    </section>
+
+    <section>
+        <h3>9. Quiz App</h3>
+        <div id="quizContainer">
+            <p id="qText"></p>
+            <div id="qOptions"></div>
+        </div>
+        <p id="qScore" class="hidden"></p>
+    </section>
+
+    <section>
+        <h3>10. Fetch JSON Data</h3>
+        <p><em>Note: This requires a local server or a valid file path. simulating data for demo.</em></p>
+        <button onclick="loadData()">Load Student Data</button>
+        <input type="text" id="jsonSearch" onkeyup="searchJsonTable()" placeholder="Search Table...">
+        <table id="jsonTable" border="1">
+            <thead><tr><th>ID</th><th>Name</th><th>Grade</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <section>
+        <h3>11. Theme Toggle</h3>
+        <button onclick="toggleTheme()">Toggle Dark/Light Mode</button>
+    </section>
+
+    <section>
+        <h3>12. Character Limit</h3>
+        <textarea id="charInput" rows="4" cols="30"></textarea>
+        <p>Remaining: <span id="charCount">200</span></p>
+    </section>
+
+    <script>
+        // --- 1. Student List Manager ---
+        function addStudent() {
+            const name = document.getElementById('studentName').value;
+            if(!name) return;
+
+            const list = document.getElementById('studentList');
+            const li = document.createElement('li');
+            li.textContent = name + " ";
+            
+            const btn = document.createElement('button');
+            btn.textContent = "Remove";
+            btn.onclick = function() {
+                list.removeChild(li);
+                updateCount();
+            };
+
+            li.appendChild(btn);
+            list.appendChild(li);
+            document.getElementById('studentName').value = '';
+            updateCount();
+        }
+
+        function updateCount() {
+            document.getElementById('studentCount').textContent = 
+                document.getElementById('studentList').children.length;
+        }
+
+        // --- 2. OTP Generator ---
+        let currentOTP;
+        function generateOTP() {
+            // Generate 6 digit number
+            currentOTP = Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('otpDisplay').textContent = currentOTP;
+            document.getElementById('otpMsg').textContent = "";
+        }
+
+        function verifyOTP() {
+            const input = document.getElementById('otpInput').value;
+            const msg = document.getElementById('otpMsg');
+            if (parseInt(input) === currentOTP) {
+                msg.textContent = "Valid OTP";
+                msg.style.color = "green";
+            } else {
+                msg.textContent = "Invalid OTP";
+                msg.style.color = "red";
+            }
+        }
+
+        // --- 3. Calculator with History ---
+        let history = [];
+        function calc(op) {
+            const n1 = parseFloat(document.getElementById('num1').value);
+            const n2 = parseFloat(document.getElementById('num2').value);
+            let res = 0;
+
+            if (op === '+') res = n1 + n2;
+            else if (op === '-') res = n1 - n2;
+            else if (op === '*') res = n1 * n2;
+            else if (op === '/') res = n1 / n2;
+
+            document.getElementById('calcResult').textContent = res;
+
+            // Update History
+            const str = `${n1} ${op} ${n2} = ${res}`;
+            history.unshift(str); // Add to beginning
+            if (history.length > 5) history.pop(); // Remove oldest
+
+            const list = document.getElementById('calcHistory');
+            list.innerHTML = "";
+            history.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                list.appendChild(li);
+            });
+        }
+
+        // --- 4. Live Search Filter ---
+        function filterItems() {
+            const filter = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.getElementById('itemsList').getElementsByTagName('li');
+
+            for (let i = 0; i < items.length; i++) {
+                let text = items[i].textContent || items[i].innerText;
+                if (text.toLowerCase().indexOf(filter) > -1) {
+                    items[i].style.display = "";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+
+        // --- 5. Countdown Timer ---
+        let timerInterval;
+        function startTimer() {
+            clearInterval(timerInterval);
+            let time = parseInt(document.getElementById('timeInput').value);
+            const display = document.getElementById('timerDisplay');
+
+            if(isNaN(time)) return;
+
+            display.textContent = time;
+            timerInterval = setInterval(() => {
+                time--;
+                display.textContent = time;
+                if (time <= 0) {
+                    clearInterval(timerInterval);
+                    display.textContent = "Time Over";
+                }
+            }, 1000);
+        }
+
+        // --- 6. Registration Form ---
+        function validateForm(e) {
+            e.preventDefault();
+            let isValid = true;
+            
+            // Clear errors
+            document.querySelectorAll('.error').forEach(el => el.textContent = "");
+
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const pass = document.getElementById('regPass').value;
+            const confirm = document.getElementById('regConfirm').value;
+
+            // Name Check
+            if (name === "") {
+                document.getElementById('errName').textContent = "Name is required";
+                isValid = false;
+            }
+
+            // Email Regex
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                document.getElementById('errEmail').textContent = "Invalid email";
+                isValid = false;
+            }
+
+            // Password Strong Check (Uppercase + Number)
+            const passPattern = /^(?=.*[A-Z])(?=.*\d).+$/;
+            if (!passPattern.test(pass)) {
+                document.getElementById('errPass').textContent = "Must contain Uppercase & Number";
+                isValid = false;
+            }
+
+            // Confirm Match
+            if (pass !== confirm) {
+                document.getElementById('errConfirm').textContent = "Passwords do not match";
+                isValid = false;
+            }
+
+            if(isValid) alert("Form Submitted Successfully!");
+        }
+
+        // --- 7. LocalStorage Login ---
+        function checkSession() {
+            const user = localStorage.getItem('username');
+            if (user) {
+                document.getElementById('loginView').classList.add('hidden');
+                document.getElementById('welcomeView').classList.remove('hidden');
+                document.getElementById('welcomeMsg').textContent = "Welcome back, " + user;
+            } else {
+                document.getElementById('loginView').classList.remove('hidden');
+                document.getElementById('welcomeView').classList.add('hidden');
+            }
+        }
+        
+        function login() {
+            const user = document.getElementById('loginUser').value;
+            if(user) {
+                localStorage.setItem('username', user);
+                checkSession();
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('username');
+            checkSession();
+        }
+        checkSession(); // Run on load
+
+        // --- 8. Image Slider ---
+        const images = [
+            "https://via.placeholder.com/200/FF0000/FFFFFF?text=1",
+            "https://via.placeholder.com/200/00FF00/FFFFFF?text=2",
+            "https://via.placeholder.com/200/0000FF/FFFFFF?text=3"
+        ];
+        let imgIndex = 0;
+        const imgEl = document.getElementById('sliderImg');
+        imgEl.src = images[0];
+
+        function changeSlide(step) {
+            imgIndex += step;
+            if (imgIndex >= images.length) imgIndex = 0;
+            if (imgIndex < 0) imgIndex = images.length - 1;
+            imgEl.src = images[imgIndex];
+        }
+
+        // --- 9. Quiz App ---
+        const questions = [
+            { q: "2 + 2?", opts: ["3", "4", "5"], ans: "4" },
+            { q: "Capital of France?", opts: ["London", "Berlin", "Paris"], ans: "Paris" }
+        ];
+        let qIndex = 0;
+        let score = 0;
+
+        function loadQuiz() {
+            if (qIndex >= questions.length) {
+                document.getElementById('quizContainer').classList.add('hidden');
+                const scoreDisplay = document.getElementById('qScore');
+                scoreDisplay.classList.remove('hidden');
+                scoreDisplay.textContent = `Score: ${score} / ${questions.length}`;
+                return;
+            }
+            const q = questions[qIndex];
+            document.getElementById('qText').textContent = q.q;
+            const optsDiv = document.getElementById('qOptions');
+            optsDiv.innerHTML = "";
+            
+            q.opts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    if (opt === q.ans) score++;
+                    qIndex++;
+                    loadQuiz();
+                };
+                optsDiv.appendChild(btn);
+            });
+        }
+        loadQuiz();
+
+        // --- 10. Fetch JSON (Simulated) ---
+        // Normally you use: fetch('data.json')
+        // Here we simulate the response for the demo to work without a file
+        function loadData() {
+            fetch('students.json').then(res => res.json()).then(data => renderTable(data));
+        }
+
+        function renderTable(data) {
+            const tbody = document.querySelector('#jsonTable tbody');
+            tbody.innerHTML = "";
+            data.forEach(student => {
+                const row = `<tr><td>${student.id}</td><td>${student.name}</td><td>${student.grade}</td></tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function searchJsonTable() {
+            const filter = document.getElementById('jsonSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#jsonTable tbody tr');
+            rows.forEach(row => {
+                const txt = row.textContent.toLowerCase();
+                row.style.display = txt.includes(filter) ? "" : "none";
+            });
+        }
+
+        // --- 11. Dark/Light Theme ---
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') document.body.classList.add('dark-mode');
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        // --- 12. Character Limit Checker ---
+        const charInput = document.getElementById('charInput');
+        const charCount = document.getElementById('charCount');
+        const maxChars = 200;
+
+        charInput.addEventListener('input', function() {
+            const currentLength = this.value.length;
+            const remaining = maxChars - currentLength;
+            
+            charCount.textContent = remaining;
+
+            if (currentLength >= maxChars) {
+                // Prevent further typing visually (slicing)
+                this.value = this.value.substring(0, maxChars); 
+                charCount.textContent = 0;
+            }
+        });
+
+    </script>
+</body>
+</html>

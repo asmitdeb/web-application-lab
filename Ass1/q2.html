@@ -1,0 +1,22 @@
+<html>
+	<head>
+	<script>
+		let flag = 1;
+		function col(){
+			let para = document.getElementById("p1");
+			if(flag == 1){
+				para.innerHTML = "<p>This is the new text</p>";
+				flag = 0;
+			}
+			else{
+				para.innerHTML = "<p>This is the original text</p>";
+				flag = 1;
+			}
+		}
+	</script>
+	</head>
+	<body>
+	<p id="p1">This is the original text</p>
+	<button onclick="col()">Click Me!</button>
+	</body>
+</html>

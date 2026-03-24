@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* a) Different Font Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: "Georgia", serif;
+            font-style: italic;
+            color: #2c3e50;
+        }
+
+        .cursive-text {
+            font-family: 'Cursive', 'Brush Script MT', sans-serif;
+            font-size: 1.5em;
+        }
+
+        /* b) Control Image Repetition */
+        .repeat-box {
+            height: 200px;
+            border: 2px solid #333;
+            margin-bottom: 20px;
+            /* Placeholder pattern image */
+            background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            background-repeat: repeat; /* Tiles the image */
+        }
+
+        .no-repeat-box {
+            height: 200px;
+            border: 2px solid #333;
+            background-image: url('https://img.freepik.com/free-vector/colorful-bird-illustration-gradient_343694-1741.jpg?semt=ais_hybrid&w=740&q=80');
+            background-repeat: no-repeat; /* Shows only once */
+            background-position: center;
+            background-color: #ecf0f1;
+            background-size: contain;
+        }
+
+        /* c) & d) Link Styles and Customized Cursors */
+        .custom-link {
+            font-weight: bold;
+            text-decoration: none;
+            padding: 10px;
+            display: inline-block;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        /* Unvisited link */
+        .custom-link:link {
+            color: #3498db;
+            cursor: pointer;
+        }
+
+        /* Visited link */
+        .custom-link:visited {
+            color: #9b59b6;
+        }
+
+        /* Mouse over link */
+        .custom-link:hover {
+            color: #e74c3c;
+            background-color: #f9f9f9;
+            /* Customized Cursor */
+            cursor: help; 
+        }
+
+        /* Selected link */
+        .custom-link:active {
+            color: #2ecc71;
+            transform: scale(0.95);
+            cursor: wait;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Question 6</h1>
+
+    <div class="field-group">
+        <h3>Font Style Demonstration</h3>
+        <p>This is a standard sans-serif font for readability.</p>
+        <p class="cursive-text">This is a stylized cursive font for artistic titles.</p>
+    </div>
+
+    <hr>
+
+    <h3>Background-Repeat (Tiled Pattern)</h3>
+    <div class="repeat-box"></div>
+
+    <h3>No-Repeat (Centered Logo)</h3>
+    <div class="no-repeat-box"></div>
+
+    <hr>
+
+    <h3>Link State & Cursor Lab</h3>
+    <p>Hover over the link below to see the cursor change to a "help" icon, and click to see the "wait" icon.</p>
+    <a href="#" class="custom-link">Interact with this Link</a>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section>
+        <h3>7. Login Session</h3>
+        <div id="loginView">
+            <input type="text" id="loginUser" placeholder="Username">
+            <button onclick="login()">Login</button>
+        </div>
+        <div id="welcomeView" class="hidden">
+            <h4 id="welcomeMsg"></h4>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </section>
+    <script>
+        function checkSession() {
+            const user = localStorage.getItem('username');
+            if (user) {
+                document.getElementById('loginView').classList.add('hidden');
+                document.getElementById('welcomeView').classList.remove('hidden');
+                document.getElementById('welcomeMsg').textContent = "Welcome back, " + user;
+            } else {
+                document.getElementById('loginView').classList.remove('hidden');
+                document.getElementById('welcomeView').classList.add('hidden');
+            }
+        }
+        
+        function login() {
+            const user = document.getElementById('loginUser').value;
+            if(user) {
+                localStorage.setItem('username', user);
+                checkSession();
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('username');
+            checkSession();
+        }
+        checkSession(); // Run on load
+    </script>
+</body>
+</html>

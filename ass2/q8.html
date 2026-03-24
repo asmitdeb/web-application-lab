@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="task-container">
+        <h3>8. Empty Input Validation</h3>
+        <input type="text" id="valInput" placeholder="Type something...">
+        <button onclick="validateInput()">Submit</button>
+        <div id="valWarning" class="error">Warning: Input field cannot be empty!</div>
+        <div id="valSuccess" class="result"></div>
+    </div>
+    <script>
+        function validateInput() {
+            const input = document.getElementById('valInput').value;
+            const warning = document.getElementById('valWarning');
+            const success = document.getElementById('valSuccess');
+            
+            if (input.trim() === "") {
+                warning.style.display = "block";
+                success.innerText = "";
+            } else {
+                warning.style.display = "none";
+                success.innerText = "Input accepted!";
+            }
+        }
+    </script>
+</body>
+</html>
